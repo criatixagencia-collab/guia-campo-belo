@@ -930,9 +930,71 @@ body {
     white-space: nowrap;
   }
 }
+
+/* Abertura PIVA: letreiro curto e discreto sobre a página inicial. */
+.piva-intro {
+  position: fixed; inset: 0; z-index: 9998;
+  display: grid; place-items: center; padding: 18px;
+  background: rgba(13,20,24,.20);
+  -webkit-backdrop-filter: blur(1.5px);
+  backdrop-filter: blur(1.5px);
+  opacity: 1; transition: opacity .4s ease;
+}
+.piva-intro.is-leaving { opacity: 0; pointer-events: none; }
+.piva-intro__panel {
+  width: min(620px, calc(100vw - 36px));
+  padding: clamp(19px,3vw,28px) clamp(21px,4vw,36px);
+  border: 1px solid rgba(255,255,255,.8); border-radius: 13px;
+  background: rgba(250,249,245,.94);
+  box-shadow: 0 18px 60px rgba(15,26,29,.18);
+  -webkit-backdrop-filter: blur(14px) saturate(1.15);
+  backdrop-filter: blur(14px) saturate(1.15);
+  animation: piva-arrive .42s cubic-bezier(.2,.75,.25,1) both;
+}
+.piva-intro__question {
+  max-width: 550px; margin: 0 auto 18px; color: #1b1b1a;
+  font: 500 clamp(25px,4vw,39px)/1.08 Georgia,'Times New Roman',serif;
+  letter-spacing: -.045em; text-align: center;
+}
+.piva-intro__question em { color: #359c96; font-weight: 500; }
+.piva-intro__actions { display: flex; align-items: center; justify-content: center; gap: 22px; }
+.piva-intro__brand { display: inline-flex; align-items: center; gap: 7px; color: #64635d; text-decoration: none; }
+.piva-intro__mark { display: block; width: 29px; height: 29px; flex: none; }
+.piva-intro__wordmark { font: 500 19px/1 Arial,Helvetica,sans-serif; letter-spacing: -1.1px; }
+.piva-intro__wordmark small { display: block; margin-top: 4px; color: #77756f; font: 600 8px/1 Arial,Helvetica,sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+.piva-intro__cta {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 0 14px;
+  border-radius: 5px; background: #e8791c; box-shadow: 0 4px 12px rgba(184,87,19,.18);
+  color: #fff; text-decoration: none; font: 700 12px Arial,Helvetica,sans-serif;
+  transition: background .18s, transform .18s;
+}
+.piva-intro__cta:hover { background: #d86b12; transform: translateY(-1px); }
+.piva-intro__cta svg { width: 14px; height: 14px; }
+@keyframes piva-arrive { from { opacity: 0; transform: translateY(8px) scale(.985); } to { opacity: 1; transform: none; } }
+@media (max-width: 480px) {
+  .piva-intro__panel { width: calc(100vw - 32px); padding: 20px 16px; border-radius: 11px; }
+  .piva-intro__question { margin-bottom: 15px; font-size: clamp(22px,6.5vw,30px); }
+  .piva-intro__actions { gap: 15px; }
+  .piva-intro__mark { width: 25px; height: 25px; }
+  .piva-intro__wordmark { font-size: 17px; }
+  .piva-intro__cta { min-height: 36px; padding: 0 12px; font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) { .piva-intro__panel { animation: none; } }
 </style>
 </head>
 <body>
+<div class="piva-intro" id="pivaIntro" aria-label="PIVA Educacional">
+  <section class="piva-intro__panel" role="dialog" aria-modal="true" aria-label="PIVA Educacional">
+    <h2 class="piva-intro__question">Seu filho só estuda com alguém <em>do lado?</em></h2>
+    <div class="piva-intro__actions">
+      <a class="piva-intro__brand" href="?local=261" aria-label="PIVA Educacional">
+        <svg class="piva-intro__mark" viewBox="0 0 48 48" aria-hidden="true"><g transform="translate(24 24)"><ellipse cx="0" cy="-12" rx="4.3" ry="10.5" fill="#35a99c"/><ellipse cx="0" cy="-12" rx="4.3" ry="10.5" fill="#ed8737" transform="rotate(60)"/><ellipse cx="0" cy="-12" rx="4.3" ry="10.5" fill="#8dbc65" transform="rotate(120)"/><ellipse cx="0" cy="-12" rx="4.3" ry="10.5" fill="#e8bb4d" transform="rotate(180)"/><ellipse cx="0" cy="-12" rx="4.3" ry="10.5" fill="#65b6bd" transform="rotate(240)"/><ellipse cx="0" cy="-12" rx="4.3" ry="10.5" fill="#bd8cbc" transform="rotate(300)"/><circle r="2.8" fill="#faf9f5"/></g></svg>
+        <span class="piva-intro__wordmark">piva<small>educacional</small></span>
+      </a>
+      <a class="piva-intro__cta" href="?local=261">Clique e saiba mais <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </section>
+</div>
 <!-- HERO -->
 <div class="hero">
   <div class="hero-identity">
@@ -1077,7 +1139,7 @@ body {
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="dados-locais.js?v=taxonomia-20261029"></script>
-<script src="dados-locais-resgatados.js?v=destaques-20261107"></script>
+<script src="dados-locais-resgatados.js?v=piva-educacional-20261127"></script>
 <script>
 /* ── DATA ────────────────────────────────────── */
 // cats: macrocategorias de exibição; a primeira é a categoria principal.
@@ -1796,6 +1858,7 @@ function buildDestaqueCarousel() {
     { nome: 'Eomma Spa', category: 'Beleza & Salões', image: 'photo-1540555700478-4be289fbecef' },
     { nome: 'Rezinha Fit', category: 'Comer & Beber', photo: 'fotos destaques/rezinha-fit-selecionada.png', position: 'center center', source: 'https://www.instagram.com/congeladosrezinhafit/' },
     { nome: 'Dra. Beatriz Baracioli', category: 'Saúde & Bem-estar', photo: 'fotos destaques/dra-beatriz-baracioli-selecionada.png', position: 'center center', source: 'https://www.instagram.com/dra.bbaracioli/' },
+    { nome: 'PIVA Educacional', category: 'Educação & Cultura', photo: 'fotos destaques/piva-educacional-destaque.svg', position: 'center center' },
     { nome: 'Beatriz Silva Massoterapia', category: 'Saúde & Bem-estar', image: 'photo-1544161515-4ab6ce6db874' },
     { nome: 'Clinic Body&Mind', category: 'Saúde & Bem-estar', image: 'photo-1576091160399-112ba8d25d1d' },
     { nome: 'Boutique dos Livros', category: 'Educação & Cultura', image: 'photo-1512820790803-83ca734da794' },
@@ -2098,6 +2161,17 @@ directorySearch.addEventListener('change', () => applyDirectorySearch(directoryS
 searchResultsBtn.addEventListener('click', () => {
   document.getElementById('resultsSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
 });
+const requestedPlaceId = Number(new URLSearchParams(window.location.search).get('local'));
+const pivaIntro = document.getElementById('pivaIntro');
+if (pivaIntro && !requestedPlaceId && !new URLSearchParams(window.location.search).has('piva-overlay-off')) {
+  window.setTimeout(() => pivaIntro.classList.add('is-leaving'), 3600);
+  window.setTimeout(() => pivaIntro.remove(), 4000);
+} else {
+  pivaIntro?.remove();
+}
+if (Number.isInteger(requestedPlaceId) && requestedPlaceId > 0) {
+  requestAnimationFrame(() => openModal(requestedPlaceId));
+}
 </script>
 </body>
 </html>
