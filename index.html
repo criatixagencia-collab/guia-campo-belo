@@ -115,28 +115,43 @@ body {
   color: rgba(255,255,255,.55);
   white-space: nowrap;
 }
-.hero-drone {
+.hero-actions {
   position: relative; z-index: 1;
-  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  margin-top: 16px; padding: 10px 15px;
-  border: 1px solid rgba(201,168,76,.55); border-radius: 10px;
-  background: linear-gradient(135deg,rgba(201,168,76,.2),rgba(201,168,76,.08));
-  color: #fff; text-decoration: none;
-  font-size: 11px; font-weight: 700; letter-spacing: .5px;
-  box-shadow: 0 8px 20px rgba(0,0,0,.15);
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px; max-width: 640px; margin-top: 18px;
 }
-.hero-drone strong { color: var(--gold); font-weight: 800; }
-.hero-drone:hover { background: rgba(201,168,76,.24); }
-.hero-app {
-  position: relative; z-index: 1;
+.hero-action {
+  min-width: 0; min-height: 50px; padding: 8px 12px;
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  margin: 16px 8px 0 0; padding: 10px 15px;
-  min-height: 44px; border: 1px solid var(--gold); border-radius: 10px;
-  background: var(--gold); color: #152f4a; text-decoration: none;
-  font-size: 11px; font-weight: 800; letter-spacing: .3px;
+  border: 1px solid rgba(255,255,255,.18); border-radius: 12px;
+  background: rgba(255,255,255,.08); color: #fff;
+  text-decoration: none; font-size: 12px; font-weight: 700; letter-spacing: .1px;
+  box-shadow: 0 5px 16px rgba(0,0,0,.14);
+  transition: transform .18s ease, background .18s ease, border-color .18s ease, box-shadow .18s ease;
 }
-.hero-app:hover { background: #e1c470; }
-.hero-app:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.hero-action__icon {
+  width: 29px; height: 29px; flex: 0 0 29px;
+  display: grid; place-items: center;
+  border-radius: 9px; background: rgba(255,255,255,.12);
+}
+.hero-action__icon svg { display: block; width: 18px; height: 18px; }
+.hero-action--app {
+  border-color: rgba(226,198,105,.9);
+  background: linear-gradient(135deg, #e4ca72, #c9a84c);
+  color: #152f4a;
+  box-shadow: 0 6px 18px rgba(201,168,76,.22);
+}
+.hero-action--app .hero-action__icon { background: rgba(21,47,74,.1); }
+.hero-action:hover { transform: translateY(-2px); background: rgba(255,255,255,.15); border-color: rgba(255,255,255,.4); }
+.hero-action--app:hover { background: linear-gradient(135deg, #efd989, #d7b95e); border-color: #efd989; }
+.hero-action:active { transform: translateY(0) scale(.98); }
+.hero-action:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+@media (max-width: 480px) {
+  .hero-actions { gap: 7px; }
+  .hero-action { min-height: 46px; padding: 6px 5px; gap: 6px; font-size: 10px; }
+  .hero-action__icon { width: 25px; height: 25px; flex-basis: 25px; border-radius: 8px; }
+  .hero-action__icon svg { width: 16px; height: 16px; }
+}
 
 .hero-identity {
   display: flex; align-items: center; gap: 18px;
@@ -956,13 +971,20 @@ body {
       <span class="weather-desc" id="weatherDesc"></span>
     </div>
   </div>
-  <a class="hero-app" href="https://app-revista-campo-belo.pages.dev/instalar">📱 Acessar o aplicativo</a>
-  <a class="hero-drone" href="drone/?v=taxonomia-drone-20261029" aria-label="Explorar o Campo Belo com o Drone 3D">
-    <span aria-hidden="true">✦</span> Explore o bairro com o <strong>Drone 3D</strong>
-  </a>
-  <a class="hero-drone" href="jogo/?v=20261117" aria-label="Jogar Campo Belo ao volante: dirija pela cidade em 3D">
-    <span aria-hidden="true">🏁</span> Dirija pelo bairro em 3D: <strong>Campo Belo ao volante</strong>
-  </a>
+  <nav class="hero-actions" aria-label="Acessos rápidos">
+    <a class="hero-action hero-action--app" href="https://app-revista-campo-belo.pages.dev/instalar" aria-label="Acessar o aplicativo Revista Digital Campo Belo">
+      <span class="hero-action__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.2"/><path d="M10 5h4M11 18.5h2"/></svg></span>
+      <span>App</span>
+    </a>
+    <a class="hero-action" href="drone/?v=taxonomia-drone-20261029" aria-label="Explorar o Campo Belo com o Drone 3D">
+      <span class="hero-action__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12 5.5 8.5M15 12l3.5-3.5M9 14l-3.5 3.5M15 14l3.5 3.5"/><rect x="9" y="10" width="6" height="6" rx="1.5"/><circle cx="4.5" cy="7.5" r="2"/><circle cx="19.5" cy="7.5" r="2"/><circle cx="4.5" cy="18.5" r="2"/><circle cx="19.5" cy="18.5" r="2"/></svg></span>
+      <span>Drone 3D</span>
+    </a>
+    <a class="hero-action" href="jogo/?v=20261117" aria-label="Jogar Campo Belo ao volante: dirija pela cidade em 3D">
+      <span class="hero-action__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m5 11 1.7-4.1A2.2 2.2 0 0 1 8.8 5.5h6.4a2.2 2.2 0 0 1 2.1 1.4L19 11"/><path d="M4 11h16v6H4zM6 17v1.5M18 17v1.5"/><circle cx="7.5" cy="14" r=".8" fill="currentColor"/><circle cx="16.5" cy="14" r=".8" fill="currentColor"/></svg></span>
+      <span>Carro 3D</span>
+    </a>
+  </nav>
 </div>
 
 <!-- DESTAQUES CAROUSEL -->
