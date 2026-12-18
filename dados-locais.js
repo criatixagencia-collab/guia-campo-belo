@@ -933,19 +933,21 @@ window.DADOS_LOCAIS = [
   {
     "id": 56,
     "registro": "173",
-    "nome": "Leven Academia",
+    "nome": "Leven Academia Campo Belo",
     "cats": [
       "Academia"
     ],
-    "sub": "",
-    "end": "R. Vieira de Morais, 1369",
+    "sub": "Personal Trainer e Pilates",
+    "end": "Av. Vieira de Morais, 1369 - Campo Belo, São Paulo - SP",
     "bairro": "Campo Belo",
     "ig": "academialeven",
     "lat": -23.6239198,
     "lng": -46.6695791,
     "telefone": "11 5093-7997",
     "whatsapp": "11 95778-5719",
-    "horario": "Segunda a sexta 06:00–22:00 · Sábado 08:00–14:00"
+    "horario": "Segunda a sexta 06:00–22:00 · Sábado 08:00–14:00",
+    "site": "https://www.academialeven.com.br/unidade-campo-belo-gym/",
+    "dest": "Treinamento personalizado com personal trainer e aulas de Pilates. A unidade oferece estacionamento e toalhas de treino e banho."
   },
   {
     "id": 57,
